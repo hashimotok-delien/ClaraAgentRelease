@@ -156,11 +156,13 @@ npm run tauri build
 
 1. `更新する` → リリースのインストーラを `%APPDATA%\dev.keiga.claraagent\updates\` に
    ダウンロード（進捗バー表示）
-   - **NSIS の `*-setup.exe` を優先**（無ければ `.msi`）
+   - **インストール形式に合わせて選ぶ**: MSI 版（`uninstall.exe` が無いフォルダ）は `.msi`、
+     NSIS 版（`%LOCALAPPDATA%\ClaraAgent`）は `*-setup.exe`。食い違うと別フォルダに二重インストールされ、
+     古い exe が再起動してしまうため
    - 配布元は GitHub の URL のみ許可
    - サイズと SHA-256（GitHub が返す `digest`）を検証し、不一致なら削除して中断
 2. `再起動して更新` → アプリが終了 → インストーラがサイレント実行（NSIS は `/S`、
-   MSI は `msiexec /qn`）→ 完了後にアプリを自動で再起動
+   MSI は `msiexec /i … /qn` を管理者権限で。UAC の確認が出ます）→ 完了後にアプリを自動で再起動
 
 補足:
 
