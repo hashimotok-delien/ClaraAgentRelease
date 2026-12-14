@@ -107,6 +107,8 @@ npm run tauri build
    - 初回は公開リポジトリを作成（README だけの初期化）→ clone
    - `README.md` を同期して commit / push
 4. `npm ci` → `npm run tauri build`
+   - 開発用の `npm run tauri dev`（およびアプリ本体）が起動していると `node_modules` を
+     掴んで `EPERM` で失敗するため、実行前に検知して**停止を確認**します
 5. `bundle` 配下の `*.msi` / `*-setup.exe` を GitHub Release として公開
    （リリースノートは前回タグからのコミット履歴で自動生成）
 
